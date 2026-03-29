@@ -3,7 +3,7 @@
 A modern, feature-rich e-commerce platform built with React.js that helps sellers manage their online businesses efficiently. This platform provides tools for product analysis, inventory management, and business growth.
 
 ## 🚀 Live Demo
-[Click here to view live demo](#)
+[Click here to view live demo](https://AashishBamniya.github.io/vardhman-ecommerce)
 
 ## ✨ Features
 
