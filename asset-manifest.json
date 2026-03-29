@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/vardhman-ecommerce/static/css/main.7b87a712.css",
+    "main.js": "/vardhman-ecommerce/static/js/main.20f5de3c.js",
+    "index.html": "/vardhman-ecommerce/index.html",
+    "main.7b87a712.css.map": "/vardhman-ecommerce/static/css/main.7b87a712.css.map",
+    "main.20f5de3c.js.map": "/vardhman-ecommerce/static/js/main.20f5de3c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7b87a712.css",
+    "static/js/main.20f5de3c.js"
+  ]
+}
