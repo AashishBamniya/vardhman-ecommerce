@@ -1,0 +1,245 @@
+/* src/components/common/HorizontalScroll.css */
+
+.horizontal-scroll-container {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scroll Instruction - Hide on mobile */
+.scroll-instruction {
+  text-align: center;
+  margin-bottom: 1rem;
+  animation: pulse 2s infinite;
+  display: none; /* Hidden by default */
+}
+
+/* Show only on desktop */
+@media (min-width: 768px) {
+  .scroll-instruction {
+    display: block;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.instruction-banner {
+  display: inline-flex;
+  align-items: center;
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.instruction-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+}
+
+/* Scroll Wrapper - Mobile optimized */
+.scroll-wrapper {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  gap: 1rem; /* Less gap on mobile */
+  padding: 0.5rem 0.75rem; /* Less padding on mobile */
+  transition: all 500ms;
+  scroll-snap-type: x mandatory; /* Snap scrolling on mobile */
+  /* FIX: Remove any side spacing */
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .scroll-wrapper {
+    gap: 1.5rem;
+    padding: 1rem 2.5rem;
+    scroll-snap-type: none; /* Disable snap on desktop */
+  }
+}
+
+.scroll-wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-wrapper.hidden {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+/* Custom Scrollbar - Hide on mobile */
+.scroll-wrapper::-webkit-scrollbar {
+  height: 6px; /* Thinner on mobile */
+  display: none; /* Hide by default */
+}
+
+@media (min-width: 768px) {
+  .scroll-wrapper::-webkit-scrollbar {
+    display: block; /* Show only on desktop */
+  }
+}
+
+.scroll-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+  margin: 0 10px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 10px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+}
+
+/* Scroll Items - Mobile responsive */
+.scroll-item {
+  flex-shrink: 0;
+  width: 85vw; /* Default mobile width */
+  scroll-snap-align: start; /* Snap to start on mobile */
+  transition: all 300ms;
+  /* FIX: Ensure proper height for both mobile/desktop */
+  height: auto;
+  min-height: 300px;
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 767px) {
+  .scroll-item {
+    width: 70vw;
+  }
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .scroll-item {
+    width: 500px;
+    scroll-snap-align: none; /* Disable snap on desktop */
+    /* Desktop ke liye proper height */
+    min-height: 400px;
+  }
+}
+
+.scroll-item.item-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scroll-item.item-hidden {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Scroll Controls - Hide on mobile */
+.scroll-controls {
+  display: none; /* Hidden by default */
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  transition: opacity 300ms;
+}
+
+@media (min-width: 768px) {
+  .scroll-controls {
+    display: flex; /* Show only on desktop */
+  }
+}
+
+.scroll-controls.controls-visible {
+  opacity: 1;
+}
+
+.scroll-controls.controls-hidden {
+  opacity: 0;
+}
+
+/* Scroll Buttons */
+.scroll-button {
+  background-color: white;
+  border: 2px solid #d1d5db;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 200ms;
+  cursor: pointer;
+}
+
+.scroll-button:hover {
+  background-color: #f9fafb;
+  border-color: #3b82f6;
+  transform: scale(1.1);
+}
+
+.button-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #374151;
+}
+
+/* Scroll Indicators */
+.scroll-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.scroll-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  transition: all 300ms;
+}
+
+.scroll-indicator.indicator-active {
+  background-color: #3b82f6;
+}
+
+.scroll-indicator.indicator-inactive {
+  background-color: #d1d5db;
+}
+
+/* Touch-friendly improvements */
+@media (max-width: 767px) {
+  .scroll-wrapper {
+    /* Better touch scrolling */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  
+  .scroll-item {
+    /* Touch target optimization */
+    padding: 0.5rem;
+  }
+}
+
+/* NEW: Fix for horizontal scroll container spacing */
+.horizontal-scroll-container .scroll-wrapper {
+  scroll-padding: 0;
+}
+
+/* Remove any extra spacing on mobile */
+@media (max-width: 767px) {
+  .horizontal-scroll-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  .scroll-wrapper {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

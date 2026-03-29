@@ -1,0 +1,11 @@
+/* src/styles/pages/HomePage.css */
+
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-main {
+  flex-grow: 1;
+}
